@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideation and Value Portal — Wireframe</title>
+<meta name="claude:search" content="A clickable low-fidelity wireframe of an internal innovation portal. Users move between a dashboard, an idea submission form, a review queue, an idea detail page with scoring and team assignment, a kanban implementation board and a value tracker. Grayscale boxes and placeholders, like a UX prototype or idea management tool mockup.">
+<meta name="color-scheme" content="light">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1F2937;background:#F3F4F6;font-size:14px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:240px;flex:none;background:#fff;border-right:1px solid #D1D5DB;padding:20px 14px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;font-weight:700;line-height:1.2}
+.logo{width:34px;height:34px;border:2px dashed #9CA3AF;border-radius:8px;display:grid;place-items:center;font-size:9px;color:#6B7280;font-weight:500}
+.nav{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-radius:6px;cursor:pointer}
+.nav:hover{background:#F3F4F6}
+.nav.on{background:#E5E7EB;font-weight:600}
+.side .grow{flex:1}
+main{flex:1;min-width:0;padding:24px 32px 48px}
+.view{display:none;flex-direction:column;gap:20px;max-width:1280px}
+.view.on{display:flex}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:26px}
+h2{margin:0;font-size:16px}
+.sub{margin:4px 0 0;color:#4B5563}
+.muted{color:#4B5563}
+.small{font-size:12px}
+.crumb{font-size:13px;color:#4B5563}
+.crumb button{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer;color:#4B5563}
+.card{background:#fff;border:1px solid #D1D5DB;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.kpi .v{font-size:26px;font-weight:700}
+.bar{height:22px;border-radius:4px;background:repeating-linear-gradient(90deg,#E5E7EB 0 8px,#F3F4F6 8px 12px)}
+.btn{height:42px;padding:0 18px;border:1px solid #9CA3AF;background:#fff;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.pri{background:#1F2937;border-color:#1F2937;color:#fff;font-weight:600}
+.btn.sm{height:36px;padding:0 12px;font-size:13px}
+.pill{display:inline-block;border:1px solid #9CA3AF;border-radius:999px;padding:2px 10px;font-size:12px;background:#fff;white-space:nowrap}
+.pill.dark{border-color:#4B5563}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13px}
+.field input,.field select,.field textarea{font-weight:400;border:1px solid #9CA3AF;border-radius:6px;padding:9px 12px;background:#fff;width:100%}
+.field textarea{resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.box{border:1px dashed #9CA3AF;border-radius:6px;padding:12px}
+.ph{height:10px;background:#E5E7EB;border-radius:3px}
+.av{width:32px;height:32px;border-radius:50%;border:2px dashed #9CA3AF;flex:none;background:#fff}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th{text-align:left;font-weight:600;color:#4B5563;padding:10px 8px;border-bottom:1px solid #D1D5DB}
+td{padding:12px 8px;border-bottom:1px solid #E5E7EB}
+.link{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;cursor:pointer;text-align:left}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.stage{border:1px solid #9CA3AF;background:#F9FAFB;border-radius:6px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.stage b{font-size:20px}
+.stage.on{border:2px solid #1F2937;background:#fff}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.steps li{flex:1;border-bottom:4px solid #D1D5DB;padding:8px 0;font-size:13px;color:#4B5563}
+.steps li.on{border-color:#1F2937;color:#1F2937;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #D1D5DB}
+.tab{padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;color:#4B5563}
+.tab.on{border-color:#1F2937;color:#1F2937;font-weight:600}
+.filters{width:240px;flex:none;font-size:13px}
+.filters .grp{display:flex;flex-direction:column;gap:6px}
+.qitem{display:flex;flex-wrap:wrap;gap:16px;align-items:center;flex-direction:row;padding:16px}
+.score{display:flex;flex-direction:column;align-items:center;width:84px}
+.score b{font-size:20px}
+.crit{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.crit .lbl{flex:1 1 200px}
+.dots{display:flex;gap:4px}
+.dots button{width:34px;height:34px;border:1px solid #9CA3AF;border-radius:4px;background:#fff;cursor:pointer}
+.dots button.on{border:2px solid #1F2937;background:#E5E7EB;font-weight:700}
+.member{display:flex;align-items:center;gap:10px;border:1px solid #E5E7EB;border-radius:6px;padding:8px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;min-width:1100px}
+.col{background:#E5E7EB;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:520px}
+.col header{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.count{background:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:400}
+.kcard{background:#fff;border:1px solid #D1D5DB;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.prog{height:6px;background:#E5E7EB;border-radius:3px}
+.prog i{display:block;height:6px;background:#4B5563;border-radius:3px}
+.avs{display:flex}.avs span{width:22px;height:22px;border-radius:50%;border:2px dashed #9CA3AF;background:#fff;margin-left:-6px}.avs span:first-child{margin-left:0}
+.add{height:36px;border:1px dashed #6B7280;background:transparent;border-radius:6px;cursor:pointer;font-size:12px}
+.cap{display:flex;align-items:center;gap:12px;font-size:13px}
+.cap span:first-child{flex:0 0 140px}
+.track{flex:1;height:10px;background:#E5E7EB;border-radius:5px}.track i{display:block;height:10px;background:#6B7280;border-radius:5px}
+.chart{height:240px;border-left:1px solid #9CA3AF;border-bottom:1px solid #9CA3AF;display:flex;align-items:flex-end;justify-content:space-around;padding:0 12px}
+.chart div{display:flex;gap:4px;align-items:flex-end}
+.chart i{display:block;width:22px}
+.donut{width:170px;height:170px;border-radius:50%;border:28px solid #D1D5DB;border-top-color:#4B5563;border-right-color:#6B7280;align-self:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1F2937;color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.banner{background:#FEF3C7;border-bottom:1px solid #F59E0B;padding:6px 16px;font-size:12px;text-align:center;color:#78350F}
+@media (max-width:860px){
+  .app{flex-direction:column}
+  .side{position:static;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #D1D5DB}
+  .side .grow,.brand{display:none}
+  .nav{width:auto}
+  main{padding:20px 16px}
+  .filters{width:100%}
+  .two,.three{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="banner">Low-fidelity wireframe · placeholders shown as [ # ] and [Name] · click the menu, buttons and idea titles to move between screens</div>
+<div class="app">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><div class="logo">LOGO</div><div>Ideation &amp; Value<br>Portal</div></div>
+    <button class="nav" data-go="dashboard">Dashboard</button>
+    <button class="nav" data-go="submit">Submit idea</button>
+    <button class="nav" data-go="dashboard">My ideas</button>
+    <button class="nav" data-go="review">Review queue</button>
+    <button class="nav" data-go="impl">Implementation</button>
+    <button class="nav" data-go="value">Value tracker</button>
+    <button class="nav" data-go="dashboard">Innovation challenges</button>
+    <button class="nav" data-go="impl">Experiments lab</button>
+    <div class="grow"></div>
+    <button class="nav muted" data-go="dashboard">Admin &amp; settings</button>
+  </nav>
+
+  <main>
+  <!-- 1 DASHBOARD -->
+  <section class="view" id="dashboard">
+    <div class="top">
+      <div><h1>Dashboard</h1><p class="sub">Pipeline of ideas, experiments and value delivered</p></div>
+      <div class="row" style="align-items:flex-end;gap:12px">
+        <label class="field" style="font-weight:400;color:#4B5563;font-size:12px">Search<input type="search" placeholder="Search ideas, tags, people…" style="width:280px"></label>
+        <button class="btn pri" data-go="submit">+ Submit idea</button>
+        <div class="av" style="width:40px;height:40px" role="img" aria-label="User profile"></div>
+      </div>
+    </div>
+    <div class="grid kpis">
+      <div class="card kpi"><span class="muted small">Ideas submitted</span><span class="v">[ ### ]</span><div class="bar"></div><span class="small muted">This quarter vs last</span></div>
+      <div class="card kpi"><span class="muted small">In review</span><span class="v">[ ## ]</span><div class="bar"></div><span class="small muted">Avg. time to decision</span></div>
+      <div class="card kpi"><span class="muted small">In implementation</span><span class="v">[ ## ]</span><div class="bar"></div><span class="small muted">On track / at risk</span></div>
+      <div class="card kpi"><span class="muted small">Experiments running</span><span class="v">[ ## ]</span><div class="bar"></div><span class="small muted">PoCs and pilots</span></div>
+      <div class="card kpi"><span class="muted small">Value realised</span><span class="v">[ $ / hrs ]</span><div class="bar"></div><span class="small muted">Savings + hours automated</span></div>
+    </div>
+    <div class="card">
+      <div class="top" style="align-items:center"><h2>Idea pipeline</h2><span class="small muted">Click a stage to filter the list below</span></div>
+      <div class="stages" id="stages"></div>
+    </div>
+    <div class="row">
+      <div class="card" style="flex:2 1 520px">
+        <div class="top" style="align-items:center"><h2>Recent ideas</h2>
+          <div class="row" style="gap:8px"><span class="pill">Category ▾</span><span class="pill">Stage ▾</span><span class="pill">Sort: newest ▾</span></div></div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Idea</th><th>Category</th><th>Submitted by</th><th>Stage</th><th>Score</th><th>Votes</th></tr></thead>
+          <tbody id="recent"></tbody>
+        </table></div>
+      </div>
+      <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:20px;min-width:0">
+        <div class="card"><h2>Open innovation challenges</h2>
+          <div class="box"><b>Cut manual ops effort by automation</b><div class="small muted">Sponsor: [Name] · Closes [Date] · [ # ] ideas</div></div>
+          <div class="box"><b>GenAI use cases for delivery teams</b><div class="small muted">Sponsor: [Name] · Closes [Date] · [ # ] ideas</div></div>
+          <button class="link small">View all challenges</button></div>
+        <div class="card"><h2>My actions</h2>
+          <label><input type="checkbox"> [ # ] ideas waiting for your review</label>
+          <label><input type="checkbox"> [ # ] tasks assigned to your team</label>
+          <label><input type="checkbox"> [ # ] value reports due this month</label></div>
+        <div class="card"><h2>Top contributors</h2><div class="box small muted" style="height:110px;display:grid;place-items:center">Leaderboard · avatars + points</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 SUBMIT -->
+  <section class="view" id="submit">
+    <div class="crumb"><button data-go="dashboard">Dashboard</button> / Submit idea</div>
+    <div><h1>Submit a new idea</h1><p class="sub">Takes about 5 minutes. Save as draft anytime.</p></div>
+    <ol class="steps" id="steps"><li class="on">1 · The idea</li><li>2 · Value &amp; impact</li><li>3 · Effort &amp; resources</li><li>4 · Review &amp; submit</li></ol>
+    <div class="row">
+      <form class="card" style="flex:2 1 520px;gap:18px" onsubmit="return false">
+        <div class="step-pane" data-step="0" style="display:flex;flex-direction:column;gap:18px">
+          <label class="field">Idea title *<input placeholder="A short, clear name for your idea"></label>
+          <label class="field">Problem statement *<textarea rows="3" placeholder="What pain point or opportunity does this address? Who is affected?"></textarea></label>
+          <label class="field">Proposed solution *<textarea rows="4" placeholder="Describe the idea, approach or automation"></textarea></label>
+          <div class="two">
+            <label class="field">Category *<select><option>Automation</option><option>AI / GenAI</option><option>Process improvement</option><option>Accelerator / asset</option><option>New offering</option></select></label>
+            <label class="field">Link to challenge<select><option>None</option><option>[Challenge name]</option></select></label>
+            <label class="field">Business unit / client<input placeholder="[Unit or account]"></label>
+            <label class="field">Tags<input placeholder="Add tags, e.g. integration, BTP"></label>
+          </div>
+          <fieldset style="border:1px solid #D1D5DB;border-radius:6px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:16px">
+            <legend style="font-weight:600;padding:0 4px">Idea type</legend>
+            <label><input type="radio" name="t" checked> Quick win</label><label><input type="radio" name="t"> Experiment / PoC</label><label><input type="radio" name="t"> Strategic capability</label>
+          </fieldset>
+          <label class="field">Co-authors<input placeholder="Search colleagues…"></label>
+          <div class="box muted" style="border-width:2px;text-align:center;padding:24px">Drag &amp; drop attachments (diagrams, decks, screenshots) or <u>browse</u></div>
+        </div>
+        <div class="step-pane" data-step="1" style="display:none;flex-direction:column;gap:18px">
+          <label class="field">Primary benefit type<select><option>Cost savings</option><option>Hours automated</option><option>Revenue / new offering</option><option>Quality &amp; risk</option><option>Customer experience</option></select></label>
+          <div class="two"><label class="field">Estimated value (low)<input placeholder="[ $ or hrs ]"></label><label class="field">Estimated value (high)<input placeholder="[ $ or hrs ]"></label></div>
+          <label class="field">Who benefits / how many users<input placeholder="[Teams, clients, # users]"></label>
+          <label class="field">Strategic alignment<select><option>[Strategic theme 1]</option><option>[Strategic theme 2]</option></select></label>
+          <label class="field">How will we measure success?<textarea rows="3" placeholder="KPI, baseline and target"></textarea></label>
+        </div>
+        <div class="step-pane" data-step="2" style="display:none;flex-direction:column;gap:18px">
+          <label class="field">Estimated effort<select><option>S · under 2 weeks</option><option>M · 2–6 weeks</option><option>L · over 6 weeks</option></select></label>
+          <label class="field">Skills needed<input placeholder="e.g. integration, AI/ML, UX"></label>
+          <label class="field">Dependencies &amp; risks<textarea rows="3" placeholder="Systems, licences, approvals, data access"></textarea></label>
+          <label><input type="checkbox"> I'm willing to help build this</label>
+        </div>
+        <div class="step-pane" data-step="3" style="display:none;flex-direction:column;gap:12px">
+          <h2>Review your idea</h2>
+          <div class="box"><b>The idea</b><div class="ph" style="margin-top:8px"></div><div class="ph" style="margin-top:6px;width:70%"></div></div>
+          <div class="box"><b>Value &amp; impact</b><div class="ph" style="margin-top:8px;width:80%"></div></div>
+          <div class="box"><b>Effort &amp; resources</b><div class="ph" style="margin-top:8px;width:60%"></div></div>
+          <label><input type="checkbox"> I confirm this idea can be shared with the review panel</label>
+        </div>
+        <div class="top" style="align-items:center;border-top:1px solid #E5E7EB;padding-top:14px">
+          <div class="row" style="gap:8px"><button class="btn" id="backBtn" type="button">← Back</button><button class="btn" type="button" data-toast="Draft saved">Save draft</button></div>
+          <button class="btn pri" id="nextBtn" type="button">Next: Value &amp; impact →</button>
+        </div>
+      </form>
+      <aside style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px;min-width:0">
+        <div class="card"><h2>Similar ideas</h2><p class="small muted" style="margin:0">AI duplicate check runs as you type — join an existing idea instead of starting over.</p>
+          <div class="box">[Matching idea title] · 82% match</div><div class="box">[Matching idea title] · 64% match</div></div>
+        <div class="card"><h2>What happens next</h2>
+          <div>1. Screened within [N] days</div><div>2. Scored by review panel</div><div>3. Approved ideas get a team &amp; sponsor</div><div>4. You track progress and value here</div></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3 REVIEW -->
+  <section class="view" id="review">
+    <div class="top">
+      <div><h1>Review queue</h1><p class="sub">Screen, score and decide on submitted ideas</p></div>
+      <div class="row" style="gap:8px"><button class="btn">Bulk assign reviewer</button><button class="btn">Export</button></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on">New · [#]</button><button class="tab">Screening · [#]</button><button class="tab">Panel evaluation · [#]</button><button class="tab">Needs info · [#]</button><button class="tab">Decided · [#]</button>
+    </div>
+    <div class="row">
+      <aside class="card filters"><h2>Filters</h2>
+        <div class="grp"><b>Category</b><label><input type="checkbox" checked> Automation</label><label><input type="checkbox" checked> AI / GenAI</label><label><input type="checkbox"> Process improvement</label><label><input type="checkbox"> Accelerator / asset</label></div>
+        <div class="grp"><b>Idea type</b><label><input type="checkbox"> Quick win</label><label><input type="checkbox"> Experiment / PoC</label><label><input type="checkbox"> Strategic capability</label></div>
+        <div class="grp"><b>Reviewer</b><label><input type="radio" name="rv" checked> Assigned to me</label><label><input type="radio" name="rv"> All</label></div>
+        <div class="grp"><b>Age in queue</b><input type="range"><span class="muted">0 – [N] days</span></div>
+      </aside>
+      <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:12px;min-width:0" id="queue"></div>
+    </div>
+  </section>
+
+  <!-- 4 DETAIL -->
+  <section class="view" id="detail">
+    <div class="crumb"><button data-go="review">Review queue</button> / IDEA-[####]</div>
+    <div class="top" style="align-items:flex-start">
+      <div style="flex:1 1 400px">
+        <div class="row" style="gap:8px;margin-bottom:8px"><span class="pill dark">Panel evaluation</span><span class="pill">Automation</span><span class="pill">Quick win</span></div>
+        <h1 id="detailTitle">Auto-retry for failed interface messages</h1>
+        <p class="sub small">Submitted by [Name] with [Co-author] · [Date] · ▲ [#] votes · [#] followers</p>
+      </div>
+      <div class="row" style="gap:8px"><button class="btn" data-toast="Idea rejected — submitter notified">Reject</button><button class="btn" data-toast="Idea parked for later">Park for later</button><button class="btn pri" onclick="document.getElementById('assign').scrollIntoView({behavior:'smooth'})">Approve &amp; assign team</button></div>
+    </div>
+    <div class="row">
+      <div style="flex:3 1 480px;display:flex;flex-direction:column;gap:20px;min-width:0">
+        <div class="card"><h2>The idea</h2>
+          <div><div class="small muted"><b>PROBLEM</b></div><div class="ph" style="margin-top:8px"></div><div class="ph" style="margin-top:6px;width:80%"></div></div>
+          <div><div class="small muted"><b>PROPOSED SOLUTION</b></div><div class="ph" style="margin-top:8px"></div><div class="ph" style="margin-top:6px"></div><div class="ph" style="margin-top:6px;width:60%"></div></div>
+          <div class="three"><div class="box"><div class="small muted">Expected value</div><b>[ $ / hrs ]</b></div><div class="box"><div class="small muted">Est. effort</div><b>[ S / M / L ]</b></div><div class="box"><div class="small muted">Attachments</div><b>[ # ] files</b></div></div>
+        </div>
+        <div class="card">
+          <div class="top" style="align-items:center"><h2>Evaluation scorecard</h2><span class="small muted">[#] of [#] panel members scored</span></div>
+          <div id="criteria" style="display:flex;flex-direction:column;gap:12px"></div>
+          <div class="top" style="border-top:1px solid #E5E7EB;padding-top:12px"><b>Weighted score</b><b id="wscore">– / 100</b></div>
+        </div>
+        <div class="card"><h2>Discussion &amp; activity</h2>
+          <div class="row" style="gap:10px;flex-wrap:nowrap"><div class="av"></div><div style="flex:1"><b>[Reviewer]</b> <span class="muted small">· [time]</span><div class="ph" style="margin-top:6px;width:70%"></div></div></div>
+          <div class="row" style="gap:10px;flex-wrap:nowrap"><div class="av"></div><div style="flex:1"><b>[Submitter]</b> <span class="muted small">· [time]</span><div class="ph" style="margin-top:6px;width:50%"></div></div></div>
+          <label class="field" style="font-weight:400;color:#4B5563;font-size:12px">Add a comment<textarea rows="2" placeholder="Write a comment, @mention someone…"></textarea></label>
+        </div>
+      </div>
+      <aside style="flex:2 1 340px;display:flex;flex-direction:column;gap:20px;min-width:0">
+        <div class="card" id="assign" style="border:2px solid #1F2937;gap:14px"><h2>Assign for implementation</h2>
+          <label class="field">Delivery track<select><option>Quick-win sprint</option><option>Experiment / PoC</option><option>Full project</option></select></label>
+          <label class="field">Executive sponsor<input placeholder="Search people…"></label>
+          <label class="field">Idea owner / lead<input placeholder="Search people…"></label>
+          <div style="display:flex;flex-direction:column;gap:8px"><b class="small">Team members</b>
+            <div class="member"><div class="av" style="width:28px;height:28px"></div><span style="flex:1">[Name] <span class="muted">· Integration architect</span></span><span class="small muted">[40%] free</span></div>
+            <div class="member"><div class="av" style="width:28px;height:28px"></div><span style="flex:1">[Name] <span class="muted">· Developer</span></span><span class="small muted">[60%] free</span></div>
+            <div class="member"><div class="av" style="width:28px;height:28px"></div><span style="flex:1">[Name] <span class="muted">· QA / automation</span></span><span class="small muted">[20%] free</span></div>
+            <button class="add" type="button">+ Add member (skill-match suggestions)</button></div>
+          <div class="two"><label class="field">Start date<input type="date"></label><label class="field">Target date<input type="date"></label></div>
+          <label class="field">Budget / effort cap<input placeholder="[Hours or amount]"></label>
+          <label class="field">Success KPIs<input placeholder="e.g. hours saved / month, error rate"></label>
+          <button class="btn pri" style="justify-content:center" data-go="impl" data-toast="Project created — team notified">Create project &amp; notify team</button>
+        </div>
+        <div class="card small"><h2>Workflow history</h2><div>● Submitted · [Date]</div><div>● Screened by [Name] · [Date]</div><div><b>● Panel evaluation · in progress</b></div><div class="muted">○ Decision</div></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 5 IMPLEMENTATION -->
+  <section class="view" id="impl">
+    <div class="top">
+      <div><h1>Implementation board</h1><p class="sub">Approved ideas moving through build, experiment and rollout</p></div>
+      <div class="row" style="gap:8px;align-items:center">
+        <div style="display:flex;border:1px solid #9CA3AF;border-radius:6px;overflow:hidden"><button class="btn sm" style="border:0;border-radius:0;background:#E5E7EB;font-weight:600">Board</button><button class="btn sm" style="border:0;border-left:1px solid #9CA3AF;border-radius:0">Timeline</button><button class="btn sm" style="border:0;border-left:1px solid #9CA3AF;border-radius:0">Capacity</button></div>
+        <span class="pill">Team: all ▾</span><span class="pill">Track: all ▾</span>
+      </div>
+    </div>
+    <div style="overflow-x:auto"><div class="board" id="board"></div></div>
+    <div class="row">
+      <div class="card" style="flex:1 1 360px"><h2>Experiment log (selected card)</h2>
+        <div><b>Hypothesis:</b> [If we…, then…, measured by…]</div><div><b>Success criteria:</b> [KPI + threshold]</div><div><b>Result:</b> <span class="pill">Pending</span> · Scale / Pivot / Stop</div></div>
+      <div class="card" style="flex:1 1 360px"><h2>Team capacity</h2>
+        <div class="cap"><span>Integration CoE</span><div class="track"><i style="width:75%"></i></div><span class="muted">[ % ]</span></div>
+        <div class="cap"><span>Automation squad</span><div class="track"><i style="width:55%"></i></div><span class="muted">[ % ]</span></div>
+        <div class="cap"><span>AI / data team</span><div class="track"><i style="width:90%"></i></div><span class="muted">[ % ]</span></div></div>
+    </div>
+  </section>
+
+  <!-- 6 VALUE -->
+  <section class="view" id="value">
+    <div class="top">
+      <div><h1>Value &amp; innovation tracker</h1><p class="sub">Planned vs realised value of delivered ideas and future capabilities</p></div>
+      <div class="row" style="gap:8px;align-items:center"><span class="pill">Period: FY ▾</span><span class="pill">Business unit ▾</span><button class="btn sm">Export report</button></div>
+    </div>
+    <div class="grid kpis">
+      <div class="card kpi"><span class="muted small">Total value realised</span><span class="v">[ $ ]</span><span class="small muted">vs [ $ ] planned</span></div>
+      <div class="card kpi"><span class="muted small">Hours automated / month</span><span class="v">[ ### ]</span><span class="small muted">From delivered automations</span></div>
+      <div class="card kpi"><span class="muted small">Idea-to-value cycle time</span><span class="v">[ ## ] days</span><span class="small muted">Median, submit → value measured</span></div>
+      <div class="card kpi"><span class="muted small">Experiment success rate</span><span class="v">[ % ]</span><span class="small muted">PoCs scaled vs stopped</span></div>
+    </div>
+    <div class="row">
+      <div class="card" style="flex:2 1 480px"><h2>Planned vs realised value by quarter</h2>
+        <div class="chart" role="img" aria-label="Bar chart placeholder">
+          <div><i style="height:90px;background:#D1D5DB"></i><i style="height:70px;background:#4B5563"></i></div>
+          <div><i style="height:140px;background:#D1D5DB"></i><i style="height:120px;background:#4B5563"></i></div>
+          <div><i style="height:180px;background:#D1D5DB"></i><i style="height:150px;background:#4B5563"></i></div>
+          <div><i style="height:220px;background:#D1D5DB"></i><i style="height:110px;background:#4B5563"></i></div>
+        </div>
+        <div class="row small muted" style="gap:16px"><span>▮ Planned (light)</span><span>▮ Realised (dark)</span><span>Q1 · Q2 · Q3 · Q4</span></div></div>
+      <div class="card" style="flex:1 1 300px"><h2>Value by type</h2><div class="donut" role="img" aria-label="Donut chart placeholder"></div>
+        <div>Cost savings · [ % ]</div><div>Hours automated · [ % ]</div><div>Revenue / new offerings · [ % ]</div><div>Quality &amp; risk · [ % ]</div></div>
+    </div>
+    <div class="card">
+      <div class="top" style="align-items:center"><h2>Benefits register</h2><button class="btn sm" data-toast="Log value form opens here">+ Log realised value</button></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Idea</th><th>Owner</th><th>KPI</th><th>Baseline</th><th>Target</th><th>Actual</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>Auto-retry for failed interface messages</b></td><td>[Name]</td><td>Manual tickets / month</td><td>[ ## ]</td><td>[ ## ]</td><td>[ ## ]</td><td><span class="pill">On target</span></td></tr>
+          <tr><td><b>Self-service API onboarding</b></td><td>[Name]</td><td>Onboarding days</td><td>[ ## ]</td><td>[ ## ]</td><td>[ ## ]</td><td><span class="pill">Tracking</span></td></tr>
+          <tr><td><b>AI assistant for mapping specs</b></td><td>[Name]</td><td>Design hours saved</td><td>[ ## ]</td><td>[ ## ]</td><td>[ ## ]</td><td><span class="pill">Below target</span></td></tr>
+          <tr><td><b>[Idea title]</b></td><td>[Name]</td><td>[KPI]</td><td>[ ## ]</td><td>[ ## ]</td><td>[ ## ]</td><td><span class="pill">Not measured</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card"><h2>Future capability roadmap</h2>
+      <div class="three">
+        <div class="box"><b>Now</b><div>[Capability] · from [#] ideas</div><div>[Capability] · from [#] ideas</div></div>
+        <div class="box"><b>Next</b><div>[Capability] · from [#] ideas</div><div>[Capability] · from [#] ideas</div></div>
+        <div class="box"><b>Later</b><div>[Capability] · from [#] ideas</div><div>[Capability] · from [#] ideas</div></div>
+      </div></div>
+  </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const ideas=[
+ {t:'Auto-retry for failed interface messages',c:'Automation',s:'Evaluation',type:'Quick win'},
+ {t:'AI assistant for mapping specs',c:'AI / GenAI',s:'Approved',type:'Experiment / PoC'},
+ {t:'Self-service API onboarding',c:'Process',s:'In build',type:'Strategic capability'},
+ {t:'Reusable monitoring templates',c:'Accelerator',s:'Screening',type:'Quick win'},
+ {t:'Predictive alerting for queues',c:'AI / GenAI',s:'Submitted',type:'Experiment / PoC'}
+];
+const stages=['Submitted','Screening','Evaluation','Approved','In build','Delivered','Value measured'];
+let stageFilter=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function go(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  const navId=id==='detail'?'review':id;
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
+  const n=document.querySelector('.nav[data-go="'+navId+'"]'); if(n) n.classList.add('on');
+  window.scrollTo(0,0);
+}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2000)}
+function openIdea(i){$('#detailTitle').textContent=ideas[i].t;go('detail')}
+
+function renderStages(){
+  $('#stages').innerHTML=stages.map((s,i)=>'<button type="button" class="stage'+(stageFilter===s?' on':'')+'" data-stage="'+esc(s)+'"><span class="small muted">'+(i+1)+'</span><span><b style="font-size:14px">'+esc(s)+'</b></span><b>[ # ]</b></button>').join('');
+}
+function renderRecent(){
+  const rows=ideas.map((d,i)=>({d,i})).filter(x=>!stageFilter||x.d.s===stageFilter);
+  $('#recent').innerHTML=rows.length?rows.map(({d,i})=>'<tr><td><button class="link" data-idea="'+i+'">'+esc(d.t)+'</button></td><td>'+esc(d.c)+'</td><td>[Name]</td><td><span class="pill dark">'+esc(d.s)+'</span></td><td>[ ## ]</td><td>▲ [ # ]</td></tr>').join('')
+    :'<tr><td colspan="6" class="muted">No ideas in this stage — click the stage again to clear the filter.</td></tr>';
+}
+function renderQueue(){
+  $('#queue').innerHTML=ideas.map((d,i)=>'<article class="card qitem"><input type="checkbox" aria-label="Select idea"><div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px"><button class="link" style="font-size:15px" data-idea="'+i+'">'+esc(d.t)+'</button><div class="small muted">'+esc(d.c)+' · [Submitter] · Submitted [N] days ago · [#] votes · [#] comments</div><div class="row" style="gap:6px"><span class="pill">'+esc(d.type)+'</span><span class="pill">[tag]</span></div></div><div class="score"><span class="small muted">AI pre-score</span><b>[ ## ]</b></div><div class="row" style="gap:8px"><button class="btn sm pri" data-idea="'+i+'">Review</button><button class="btn sm" data-toast="Request sent to submitter">Request info</button><button class="btn sm" aria-label="More actions">⋯</button></div></article>').join('')
+   +'<div class="top small muted"><span>Showing 1–5 of [N]</span><span>‹ Prev · 1 2 3 · Next ›</span></div>';
+}
+const crit=[['Business value',30],['Strategic alignment',20],['Feasibility',20],['Effort / cost (inverse)',15],['Reusability & scale',15]];
+const scores=crit.map(()=>0);
+function renderCriteria(){
+  $('#criteria').innerHTML=crit.map(([n,w],ci)=>'<div class="crit"><div class="lbl"><b>'+esc(n)+'</b> <span class="muted">· weight '+w+'%</span></div><div class="dots" role="group" aria-label="'+esc(n)+' score">'+[1,2,3,4,5].map(v=>'<button type="button" class="'+(scores[ci]===v?'on':'')+'" data-c="'+ci+'" data-v="'+v+'">'+v+'</button>').join('')+'</div></div>').join('');
+  const done=scores.every(s=>s>0);
+  const total=crit.reduce((a,[,w],i)=>a+w*scores[i]/5,0);
+  $('#wscore').textContent=(done?Math.round(total):'–')+' / 100';
+}
+const cols=[
+ ['Approved · to plan',[['Migration assessment as a service','Full project',5,'Not started'],['Reusable monitoring templates','Quick win',0,'Not started']]],
+ ['Experiment / PoC',[['AI assistant for mapping specs','PoC',45,'On track'],['Predictive alerting for queues','PoC',30,'At risk']]],
+ ['In build',[['Auto-retry for failed interface messages','Quick win',65,'On track'],['Self-service API onboarding','Full project',40,'On track']]],
+ ['Pilot / rollout',[['[Idea title]','Full project',85,'On track']]],
+ ['Delivered · measure value',[['[Idea title]','Quick win',100,'Done']]]
+];
+function renderBoard(){
+  $('#board').innerHTML=cols.map(([name,cards])=>'<section class="col"><header><span>'+esc(name)+'</span><span class="count">'+cards.length+'</span></header>'+cards.map(([t,tr,p,h])=>'<article class="kcard" tabindex="0" data-title="'+esc(t)+'"><div class="top small muted" style="align-items:center"><span>'+esc(tr)+'</span><span>Due [Date]</span></div><b>'+esc(t)+'</b><div class="prog"><i style="width:'+p+'%"></i></div><div class="top" style="align-items:center"><div class="avs"><span></span><span></span><span></span></div><span class="pill">'+esc(h)+'</span></div></article>').join('')+'<button class="add" type="button">+ Add</button></section>').join('');
+}
+
+let step=0;const stepLabels=['Next: Value & impact →','Next: Effort & resources →','Next: Review & submit →','Submit idea'];
+function renderStep(){
+  document.querySelectorAll('.step-pane').forEach(p=>p.style.display=(+p.dataset.step===step)?'flex':'none');
+  document.querySelectorAll('#steps li').forEach((li,i)=>li.classList.toggle('on',i<=step));
+  $('#nextBtn').textContent=stepLabels[step];
+  $('#backBtn').style.visibility=step?'visible':'hidden';
+}
+$('#nextBtn').onclick=()=>{ if(step<3){step++;renderStep()} else {toast('Idea submitted — it is now in the review queue');step=0;renderStep();go('review')} };
+$('#backBtn').onclick=()=>{ if(step>0){step--;renderStep()} };
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){ if(g.dataset.toast) toast(g.dataset.toast); go(g.dataset.go); return; }
+  const t=e.target.closest('[data-toast]'); if(t){toast(t.dataset.toast);return}
+  const i=e.target.closest('[data-idea]'); if(i){openIdea(+i.dataset.idea);return}
+  const s=e.target.closest('[data-stage]'); if(s){stageFilter=stageFilter===s.dataset.stage?null:s.dataset.stage;renderStages();renderRecent();return}
+  const c=e.target.closest('[data-c]'); if(c){scores[+c.dataset.c]=+c.dataset.v;renderCriteria();return}
+  const k=e.target.closest('.kcard'); if(k){$('#detailTitle').textContent=k.dataset.title;go('detail');return}
+  const tab=e.target.closest('.tab'); if(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===tab))}
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('kcard')) e.target.click(); });
+
+renderStages();renderRecent();renderQueue();renderCriteria();renderBoard();renderStep();go('dashboard');
+</script>
+</body>
+</html>

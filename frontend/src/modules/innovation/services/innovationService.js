@@ -1,0 +1,15 @@
+import api from '../../../services/api'
+
+export const challenges = () => api.get('/challenges')
+export const createChallenge = body => api.post('/challenges', body)
+export const joinChallenge = id => api.post(`/challenges/${id}/join`)
+export const collaboration = () => api.get('/challenges/collaboration')
+export const requestHelp = body => api.post('/challenges/collaboration', body)
+export const offerHelp = (requestId, message) => api.post(`/challenges/collaboration/${requestId}/offers`, { message })
+export const answerOffer = (requestId, userId, accept) => api.put(`/challenges/collaboration/${requestId}/offers/${userId}`, { accept })
+export const experts = q => api.get('/challenges/experts', { params: { q } })
+export const lab = () => api.get('/experiments')
+export const saveExperiment = data => data.id ? api.put(`/experiments/${data.id}`, data) : api.post('/experiments', data)
+export const assets = q => api.get('/experiments/assets', { params: { q } })
+export const addAsset = body => api.post('/experiments/assets', body)
+export const reuseAsset = id => api.post(`/experiments/assets/${id}/reuse`)

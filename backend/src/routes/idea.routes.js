@@ -1,0 +1,15 @@
+const router = require('express').Router()
+const c = require('../controllers/idea.controller')
+const { upload } = require('../middleware/validation.middleware')
+
+router.get('/home', c.home)
+router.get('/similar', c.similar)
+router.get('/categories', c.categories)
+router.get('/attachments/:fileId', c.download)
+router.route('/').get(c.list).post(c.create)
+router.route('/:id').get(c.detail).put(c.update).delete(c.remove)
+router.post('/:id/vote', c.vote)
+router.post('/:id/follow', c.follow)
+router.post('/:id/comments', c.comment)
+router.post('/:id/attachments', upload, c.attach)
+module.exports = router

@@ -1,0 +1,26 @@
+{
+  "name": "inc-ideation-portal",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "db:setup": "npm run db:setup -w backend",
+    "db:demo": "npm run db:demo -w backend",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "start": "npm start -w backend",
+    "test": "npm test -w backend"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "@sap/hana-client@2.31.22": true,
+    "bcrypt@6.0.0": true
+  }
+}
