@@ -45,7 +45,19 @@ async function home(user) {
   const cards = await summarise(user, submitted)
   const mine = all.filter(i => i.authorId === user.id)
   const inReview = new Set(submitted.filter(i => i.status === 'EXPERT_REVIEW').map(i => i.id))
+  const count = (...statuses) => submitted.filter(i => statuses.includes(i.status)).length
+  const verified = (await values.all()).filter(v => v.verifiedById)   // same rule as the Value tracker
   return {
+    kpis: {
+      submitted: submitted.length,
+      inReview: count('SUBMITTED', 'COMMUNITY_FEEDBACK', 'EXPERT_REVIEW'),
+      experiments: count('POC'),
+      implementation: count('IMPLEMENTATION'),
+      savings: verified.reduce((sum, v) => sum + v.actualSavings, 0),
+      hours: verified.reduce((sum, v) => sum + v.actualHours, 0)
+    },
+    // Stages outside the main lifecycle, so that the dashboard counts add up to the total.
+    offPipeline: ['CHANGES_REQUESTED', 'PARKED', 'REJECTED'].map(status => ({ status, count: count(status) })),
     total: submitted.length,
     pipeline: PIPELINE.map(status => ({ status, count: submitted.filter(i => i.status === status).length })),
     recent: cards.slice(0, 5),

@@ -1,0 +1,31 @@
+/* Design tokens. Source: "Color Palette and Typography" deck (slides 2, 3 and 5). */
+:root {
+  /* Deck colours */
+  --incture-blue: #0087d5;
+  --incture-coral: #f27073;
+  --incture-blue-tint: #ceeaf3;
+  --incture-coral-tint: #facdce;
+  --incture-grey-100: #efefef;
+  --incture-grey-200: #dddddd;
+  --incture-grey-300: #cccccc;
+  --incture-grey-400: #bbbbbb;
+  --incture-grey-900: #333333;
+  --incture-black: #24272a;
+
+  /* Roles. Mixed shades are derived from deck colours only, to keep text readable. */
+  --ink: var(--incture-grey-900);
+  --muted: color-mix(in srgb, var(--incture-grey-900) 80%, #fff);
+  --bg: color-mix(in srgb, var(--incture-grey-100) 55%, #fff);
+  --card: #fff;
+  --line: var(--incture-grey-200);
+  --soft: var(--incture-grey-100);
+  --brand: var(--incture-blue);
+  --primary: color-mix(in srgb, var(--incture-blue) 78%, var(--incture-black));
+  --primary-soft: color-mix(in srgb, var(--incture-blue-tint) 55%, #fff);
+  --accent: var(--incture-coral);
+  --danger: color-mix(in srgb, var(--incture-coral) 55%, var(--incture-black));
+  --radius: 6px;
+  --shadow: 0 1px 2px color-mix(in srgb, var(--incture-black) 8%, transparent);
+  --font-heading: "Montserrat", system-ui, sans-serif;
+  --font-body: "Cabin", system-ui, sans-serif;
+}

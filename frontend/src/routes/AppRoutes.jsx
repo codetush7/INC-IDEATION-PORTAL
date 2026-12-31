@@ -2,7 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import ProtectedRoute from '../components/layout/ProtectedRoute'
 import MainLayout from '../components/layout/MainLayout'
 import Login from '../modules/ideation/pages/Login'
-import Home from '../modules/ideation/pages/Home'
+import Dashboard from '../modules/ideation/pages/Dashboard'
 import Explore from '../modules/ideation/pages/Explore'
 import MyIdeas from '../modules/ideation/pages/MyIdeas'
 import Profile from '../modules/ideation/pages/Profile'
@@ -23,7 +23,7 @@ export default function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<MainLayout />}>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Dashboard />} />
           <Route path="/submit/:id?" element={<SubmitIdea />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/mine" element={<MyIdeas />} />

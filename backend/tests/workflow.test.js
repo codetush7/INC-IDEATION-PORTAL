@@ -102,6 +102,21 @@ test('discovery, collaboration, attachments and analytics work', async () => {
   expect((await call('asha', 'get', 'analytics/leaderboard')).items.length).toBeGreaterThan(0)
 })
 
+test('dashboard figures are calculated from stored records', async () => {
+  const home = await call('asha', 'get', 'ideas/home')
+  const listed = await call('asha', 'get', 'ideas')
+  const value = await call('asha', 'get', 'analytics/dashboard')
+  expect(home.kpis.submitted).toBe(listed.total)
+  expect(home.kpis.savings).toBe(value.totals.actualSavings)
+  expect(home.kpis.hours).toBe(value.totals.actualHours)
+  const staged = [...home.pipeline, ...home.offPipeline].reduce((sum, p) => sum + p.count, 0)
+  expect(staged).toBe(home.total)
+
+  const before = home.kpis.submitted
+  await call('asha', 'post', 'ideas', { title: 'Counted once submitted', category: 'Automation', problem: 'P', solution: 'S', benefits: 'B', submit: true })
+  expect((await call('asha', 'get', 'ideas/home')).kpis.submitted).toBe(before + 1)
+})
+
 test('only admins create accounts', async () => {
   const account = { email: 'new@demo.local', name: 'New Person', password: 'Welcome@123' }
   await call('asha', 'post', 'auth/users', account, 403)

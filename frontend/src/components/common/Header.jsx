@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { Bell, LogOut } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useData } from '../../services/hooks'
+import { Avatar } from './ui'
 import { notifications, markRead } from '../../modules/review/services/reviewService'
 
 function Notifications() {
@@ -29,7 +30,7 @@ export default function Header() {
   return (
     <div className="topbar">
       <Notifications />
-      <NavLink className="btn" to="/profile">{user.name}</NavLink>
+      <NavLink className="btn profile" to="/profile" aria-label={`Profile of ${user.name}`}><Avatar name={user.name} />{user.name}</NavLink>
       <button className="btn" onClick={logout}><LogOut size={16} /> Sign out</button>
     </div>
   )
